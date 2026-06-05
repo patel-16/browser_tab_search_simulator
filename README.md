@@ -6,7 +6,8 @@ A simple browser-style tab search UI built with C++, Dear ImGui, GLFW, and OpenG
 
 ## Prerequisites
 
-### macOS (Apple Silicon)
+### macOS (Apple Silicon) - 
+### (I guess can work on windows also with proper dependencies, but will check later...)
 
 Install dependencies:
 

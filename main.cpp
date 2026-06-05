@@ -70,10 +70,17 @@ int main()
 
         for (const auto& tab : tabs)
         {
-            if (query.empty() ||
-                tab.title.find(query) != std::string::npos)
-            {
+
+            bool matchesOrQueryEmpty = query.empty() ||
+                        tab.title.find(query) != std::string::npos ||
+                        tab.url.find(query) != std::string::npos;
+
+            // if query is empty show all tabs, else show only matching tabs
+            // npos - indicator of not found for strings...
+            if (matchesOrQueryEmpty) {
+                // 
                 ImGui::Selectable(tab.title.c_str());
+                ImGui::TextDisabled("%s", tab.url.c_str());
             }
         }
 
